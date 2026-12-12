@@ -1,0 +1,1757 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>性格心理學期末複習講義｜簡答與申論專攻版</title>
+  <style>
+    :root {
+      --bg-paper: #FAF8F4;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F3EFE6;
+      --ink-main: #1F1D1A;
+      --ink-muted: #5B564E;
+      --border-warm: #E4DDD0;
+      --border-strong: #C9BFA9;
+
+      /* Three Schools + Synthesis Palette (No violet/neon) */
+      --erikson: #9A4A2E;
+      --erikson-soft: #FBF2EE;
+      --erikson-border: #E8C5B8;
+
+      --rogers: #2B6852;
+      --rogers-soft: #EEF6F2;
+      --rogers-border: #B8DACB;
+
+      --skinner: #2A4B7C;
+      --skinner-soft: #EEF3FA;
+      --skinner-border: #BCCDE6;
+
+      --synth: #8C6223;
+      --synth-soft: #FAF4E8;
+      --synth-border: #E4D0AB;
+
+      --danger-soft: #FDF1F0;
+      --danger-ink: #8E2C24;
+
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-card: 0 2px 10px rgba(31, 29, 26, 0.04);
+      --font-serif: "Noto Serif TC", "Songti TC", "PMingLiU", "Times New Roman", serif;
+      --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-paper);
+      color: var(--ink-main);
+      font-family: var(--font-sans);
+      line-height: 1.78;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Skip Link */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 1000;
+      background: var(--ink-main);
+      color: #fff;
+      padding: 0.65rem 1.1rem;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .skip-link:focus {
+      left: 1rem;
+      top: 1rem;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--skinner);
+      outline-offset: 2px;
+    }
+
+    /* Top Control Toolbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 248, 244, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-warm);
+      padding: 0.65rem 1.25rem;
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .brand-mini {
+      display: flex;
+      align-items: baseline;
+      gap: 0.6rem;
+    }
+    .brand-mini strong {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      letter-spacing: 0.02em;
+    }
+    .brand-mini span {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--ink-main);
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      min-height: 36px;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+    .btn:hover {
+      background: var(--bg-subtle);
+      border-color: var(--ink-muted);
+    }
+    .btn:active {
+      transform: translateY(1px);
+    }
+    .btn-primary {
+      background: var(--ink-main);
+      color: #FFFFFF;
+      border-color: var(--ink-main);
+    }
+    .btn-primary:hover {
+      background: #35312C;
+      border-color: #35312C;
+    }
+    .btn[aria-pressed="true"] {
+      background: var(--synth-soft);
+      border-color: var(--synth);
+      color: var(--synth);
+    }
+
+    /* Main Layout: Sidebar + Article */
+    .layout {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem 4rem;
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: 2.25rem;
+      align-items: start;
+    }
+
+    /* Sidebar Navigation */
+    .toc {
+      position: sticky;
+      top: 4.5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-md);
+      padding: 1.1rem 1rem;
+      box-shadow: var(--shadow-card);
+      max-height: calc(100vh - 5.5rem);
+      overflow-y: auto;
+    }
+    .toc-title {
+      font-family: var(--font-serif);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin: 0 0 0.75rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border-warm);
+    }
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    .toc-group {
+      margin-top: 0.55rem;
+    }
+    .toc-group:first-child {
+      margin-top: 0;
+    }
+    .toc-link {
+      display: block;
+      text-decoration: none;
+      color: var(--ink-main);
+      font-size: 0.87rem;
+      padding: 0.32rem 0.55rem;
+      border-radius: var(--radius-sm);
+      border-left: 3px solid transparent;
+      transition: background-color 0.15s ease;
+    }
+    .toc-link:hover {
+      background: var(--bg-subtle);
+    }
+    .toc-link.is-head {
+      font-weight: 700;
+    }
+    .toc-link.is-sub {
+      padding-left: 1rem;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+    .toc-link.t-synth { border-left-color: var(--synth); }
+    .toc-link.t-erikson { border-left-color: var(--erikson); }
+    .toc-link.t-rogers { border-left-color: var(--rogers); }
+    .toc-link.t-skinner { border-left-color: var(--skinner); }
+
+    /* Content Column */
+    .doc {
+      max-width: 860px;
+      min-width: 0;
+    }
+
+    /* Editorial Cover Header */
+    .hero-sheet {
+      background: var(--bg-card);
+      border: 1px solid var(--border-warm);
+      border-top: 5px solid var(--ink-main);
+      border-radius: var(--radius-lg);
+      padding: 2.2rem 2.25rem 1.85rem;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 2rem;
+    }
+    .hero-kicker {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--synth);
+      margin-bottom: 0.5rem;
+    }
+    .hero-sheet h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 3vw, 2.3rem);
+      line-height: 1.28;
+      margin: 0 0 0.75rem;
+      letter-spacing: -0.01em;
+    }
+    .hero-lead {
+      font-size: 1.02rem;
+      color: var(--ink-muted);
+      margin: 0 0 1.25rem;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .pill {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-warm);
+      background: var(--bg-subtle);
+      color: var(--ink-main);
+    }
+    .pill.p-erikson { background: var(--erikson-soft); border-color: var(--erikson-border); color: var(--erikson); }
+    .pill.p-rogers { background: var(--rogers-soft); border-color: var(--rogers-border); color: var(--rogers); }
+    .pill.p-skinner { background: var(--skinner-soft); border-color: var(--skinner-border); color: var(--skinner); }
+    .pill.p-synth { background: var(--synth-soft); border-color: var(--synth-border); color: var(--synth); }
+
+    /* Unit Banner */
+    .unit-section {
+      margin-top: 2.5rem;
+    }
+    .unit-banner {
+      background: var(--bg-card);
+      border: 1px solid var(--border-warm);
+      border-left-width: 6px;
+      border-radius: var(--radius-md);
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.35rem;
+      box-shadow: var(--shadow-card);
+    }
+    .unit-banner.u-synth { border-left-color: var(--synth); background: linear-gradient(to right, var(--synth-soft), #FFFFFF 42%); }
+    .unit-banner.u-erikson { border-left-color: var(--erikson); background: linear-gradient(to right, var(--erikson-soft), #FFFFFF 42%); }
+    .unit-banner.u-rogers { border-left-color: var(--rogers); background: linear-gradient(to right, var(--rogers-soft), #FFFFFF 42%); }
+    .unit-banner.u-skinner { border-left-color: var(--skinner); background: linear-gradient(to right, var(--skinner-soft), #FFFFFF 42%); }
+
+    .unit-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+    }
+    .u-synth .unit-tag { color: var(--synth); }
+    .u-erikson .unit-tag { color: var(--erikson); }
+    .u-rogers .unit-tag { color: var(--rogers); }
+    .u-skinner .unit-tag { color: var(--skinner); }
+
+    .unit-banner h2 {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      margin: 0 0 0.3rem;
+      line-height: 1.32;
+    }
+    .unit-banner p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+    }
+
+    /* Typography inside cards */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-md);
+      padding: 1.45rem 1.65rem;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow-card);
+    }
+    .card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      margin: 0 0 0.75rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border-warm);
+      line-height: 1.4;
+    }
+    .card h4 {
+      font-size: 1.02rem;
+      margin: 1.1rem 0 0.45rem;
+      color: var(--ink-main);
+    }
+    .card p {
+      margin: 0.45rem 0 0.75rem;
+    }
+    .card ul, .card ol {
+      margin: 0.4rem 0 0.8rem;
+      padding-left: 1.4rem;
+    }
+    .card li {
+      margin-bottom: 0.38rem;
+    }
+
+    /* Callouts */
+    .callout {
+      border-radius: var(--radius-sm);
+      padding: 0.9rem 1.1rem;
+      margin: 0.9rem 0;
+      border: 1px solid var(--border-warm);
+      background: var(--bg-subtle);
+      font-size: 0.95rem;
+    }
+    .callout strong.c-title {
+      display: block;
+      margin-bottom: 0.25rem;
+      font-size: 0.92rem;
+    }
+    .callout.c-erikson { background: var(--erikson-soft); border-color: var(--erikson-border); }
+    .callout.c-rogers { background: var(--rogers-soft); border-color: var(--rogers-border); }
+    .callout.c-skinner { background: var(--skinner-soft); border-color: var(--skinner-border); }
+    .callout.c-synth { background: var(--synth-soft); border-color: var(--synth-border); }
+    .callout.c-warn { background: var(--danger-soft); border-color: #E7BFBB; }
+    .callout.c-warn strong.c-title { color: var(--danger-ink); }
+
+    blockquote.quote-box {
+      margin: 0.85rem 0;
+      padding: 0.85rem 1.15rem;
+      border-left: 4px solid var(--border-strong);
+      background: var(--bg-subtle);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-family: var(--font-serif);
+      font-size: 0.98rem;
+    }
+
+    /* Two-column micro-grid inside cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin: 0.75rem 0;
+    }
+    .mini-box {
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1rem;
+      background: #FCFBF8;
+    }
+    .mini-box h4 {
+      margin: 0 0 0.35rem;
+      font-size: 0.98rem;
+    }
+    .mini-box p, .mini-box ul {
+      font-size: 0.92rem;
+      margin-bottom: 0.25rem;
+    }
+
+    /* Cloze / Recitation Mask */
+    .cloze {
+      font-weight: 700;
+      border-bottom: 1.5px dashed var(--border-strong);
+      padding: 0 0.15rem;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    body.mask-active .cloze:not(.revealed) {
+      background-color: #DED7C8;
+      color: transparent;
+      border-bottom-color: transparent;
+      user-select: none;
+    }
+    body.mask-active .cloze:not(.revealed)::selection {
+      background: transparent;
+      color: transparent;
+    }
+    body.mask-active .cloze.revealed {
+      background-color: var(--synth-soft);
+      color: var(--ink-main);
+      border-bottom-color: var(--synth);
+    }
+
+    /* Responsive Data Tables (following modern-web-guidance) */
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-sm);
+      margin: 0.9rem 0;
+      background: var(--bg-card);
+      container-type: inline-size;
+    }
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+    caption {
+      text-align: left;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      padding: 0.65rem 0.85rem;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-warm);
+    }
+    thead th {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+      background: #F4EFE5;
+      color: var(--ink-main);
+      font-weight: 700;
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      border-bottom: 2px solid var(--border-strong);
+      border-right: 1px solid var(--border-warm);
+      white-space: normal;
+    }
+    thead th:last-child { border-right: none; }
+    tbody th {
+      text-align: left;
+      vertical-align: top;
+      padding: 0.65rem 0.75rem;
+      background: #FAF8F3;
+      font-weight: 700;
+      border-bottom: 1px solid var(--border-warm);
+      border-right: 1px solid var(--border-warm);
+      min-width: 84px;
+    }
+    tbody td {
+      vertical-align: top;
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border-warm);
+      border-right: 1px solid var(--border-warm);
+      min-width: 110px;
+    }
+    tbody td:last-child { border-right: none; }
+    tbody tr:last-child th,
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover td { background: #FCFBF7; }
+
+    /* Diagrams */
+    .diagram-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1.25rem;
+      margin: 1rem 0 1.25rem;
+      box-shadow: var(--shadow-card);
+    }
+    .diagram-title {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 0 0 0.65rem;
+      color: var(--ink-main);
+    }
+    .diagram-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Accordion Q&A (following modern-web-guidance: no heading inside summary) */
+    .qa-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .qa-header-bar h3 {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      margin: 0;
+    }
+    .accordion {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 1.75rem;
+    }
+    .qa-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+    .qa-item summary {
+      list-style: none;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      padding: 0.95rem 1.15rem;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.98rem;
+      line-height: 1.5;
+      background: var(--bg-card);
+      transition: background-color 0.15s ease;
+    }
+    .qa-item summary::-webkit-details-marker {
+      display: none;
+    }
+    .qa-item summary::before {
+      content: "";
+      inline-size: 0.6rem;
+      block-size: 0.6rem;
+      flex-shrink: 0;
+      margin-top: 0.45rem;
+      border-right: 2px solid var(--ink-muted);
+      border-bottom: 2px solid var(--ink-muted);
+      transform: rotate(-45deg);
+      transition: transform 0.2s ease;
+    }
+    .qa-item[open] > summary {
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-warm);
+    }
+    .qa-item[open] > summary::before {
+      transform: rotate(45deg);
+    }
+    .qa-item summary:hover {
+      background: #F6F2EA;
+    }
+    .qa-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.12rem 0.5rem;
+      border-radius: 4px;
+      flex-shrink: 0;
+      margin-top: 0.12rem;
+    }
+    .qb-erikson { background: var(--erikson-soft); color: var(--erikson); border: 1px solid var(--erikson-border); }
+    .qb-rogers { background: var(--rogers-soft); color: var(--rogers); border: 1px solid var(--rogers-border); }
+    .qb-skinner { background: var(--skinner-soft); color: var(--skinner); border: 1px solid var(--skinner-border); }
+    .qb-synth { background: var(--synth-soft); color: var(--synth); border: 1px solid var(--synth-border); }
+
+    .qa-body {
+      padding: 1.05rem 1.25rem 1.15rem;
+      font-size: 0.95rem;
+    }
+    .qa-skeleton {
+      background: var(--bg-subtle);
+      border-left: 3px solid var(--border-strong);
+      padding: 0.55rem 0.85rem;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin-bottom: 0.75rem;
+      font-size: 0.9rem;
+    }
+    .qa-answer p {
+      margin: 0.4rem 0 0.65rem;
+    }
+    .qa-answer ol, .qa-answer ul {
+      margin: 0.35rem 0 0.65rem;
+      padding-left: 1.35rem;
+    }
+
+    /* Footer */
+    .doc-footer {
+      margin-top: 3rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border-warm);
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .layout {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+        padding-top: 1rem;
+      }
+      .toc {
+        position: static;
+        max-height: none;
+      }
+      .toc-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+      }
+      .toc-group {
+        margin-top: 0;
+        display: contents;
+      }
+      .toc-link.is-sub {
+        display: none;
+      }
+      .toc-link.is-head {
+        border: 1px solid var(--border-warm);
+        border-left-width: 3px;
+        background: var(--bg-paper);
+        padding: 0.35rem 0.65rem;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .hero-sheet { padding: 1.35rem 1.2rem; }
+      .card { padding: 1.15rem 1.1rem; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .topbar { padding: 0.55rem 0.85rem; }
+    }
+
+    /* Print / GoodNotes A4 PDF Optimization */
+    @page {
+      size: A4;
+      margin: 13mm 13mm 15mm 13mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      body {
+        background: #FFFFFF !important;
+        color: #111111 !important;
+        font-size: 10.2pt;
+        line-height: 1.58;
+      }
+      .topbar,
+      .toc,
+      .no-print {
+        display: none !important;
+      }
+      .layout {
+        display: block;
+        max-width: 100%;
+        padding: 0;
+        margin: 0;
+      }
+      .doc {
+        max-width: 100%;
+      }
+      .hero-sheet,
+      .unit-banner,
+      .card,
+      .diagram-box,
+      .qa-item {
+        box-shadow: none !important;
+        border-color: #CFC8BA !important;
+      }
+      .unit-section.page-break {
+        break-before: page;
+        page-break-before: always;
+      }
+      .unit-banner,
+      .diagram-box,
+      .callout,
+      .mini-box,
+      .qa-item,
+      tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .card h3 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+      /* Force reveal cloze words when printing */
+      body.mask-active .cloze:not(.revealed) {
+        background: transparent !important;
+        color: #111111 !important;
+        border-bottom: 1px solid #999999 !important;
+      }
+      .table-wrapper {
+        overflow: visible !important;
+        border-color: #CFC8BA !important;
+      }
+      thead th {
+        position: static !important;
+      }
+      table {
+        font-size: 8.8pt;
+      }
+      tbody th, tbody td {
+        min-width: 0;
+        padding: 0.42rem 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要筆記內容</a>
+
+  <header class="topbar no-print" role="banner">
+    <div class="topbar-inner">
+      <div class="brand-mini">
+        <strong>性格心理學期末複習講義</strong>
+        <span>Erikson × Rogers × Skinner｜簡答與申論專攻</span>
+      </div>
+      <div class="toolbar-actions">
+        <button type="button" class="btn" id="btn-toggle-mask" aria-pressed="false">
+          開啟背誦遮罩
+        </button>
+        <button type="button" class="btn" id="btn-toggle-all-qa" aria-expanded="false">
+          展開全部擬答
+        </button>
+        <button type="button" class="btn btn-primary" id="btn-print">
+          列印 / 存成 PDF (GoodNotes)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="toc no-print" aria-label="筆記章節目錄">
+      <p class="toc-title">章節導覽</p>
+      <ul class="toc-list">
+        <li class="toc-group">
+          <a class="toc-link is-head t-synth" href="#part-0">Part 0｜全範圍鳥瞰與比較</a>
+          <a class="toc-link is-sub" href="#writing-guide">簡答申論三步寫作法</a>
+          <a class="toc-link is-sub" href="#big-table">三大理論終極比較表</a>
+        </li>
+        <li class="toc-group">
+          <a class="toc-link is-head t-erikson" href="#part-1">Part 1｜Erikson 心理社會</a>
+          <a class="toc-link is-sub" href="#erikson-bio">生平與 Freud 差異</a>
+          <a class="toc-link is-sub" href="#erikson-table">八大發展階段總覽</a>
+          <a class="toc-link is-sub" href="#erikson-detail">逐階關鍵詞與實例</a>
+        </li>
+        <li class="toc-group">
+          <a class="toc-link is-head t-rogers" href="#part-2">Part 2｜Carl Rogers 人本</a>
+          <a class="toc-link is-sub" href="#rogers-core">自我實現與現象學</a>
+          <a class="toc-link is-sub" href="#rogers-self">真實我、理想我與 Q-Sort</a>
+          <a class="toc-link is-sub" href="#rogers-defense">不協調與兩大防衛機制</a>
+          <a class="toc-link is-sub" href="#rogers-therapy">正向關懷與治療三條件</a>
+        </li>
+        <li class="toc-group">
+          <a class="toc-link is-head t-skinner" href="#part-3">Part 3｜B.F. Skinner 行為</a>
+          <a class="toc-link is-sub" href="#skinner-bio">桃源二村與行為主義</a>
+          <a class="toc-link is-sub" href="#skinner-matrix">反應性/操作性與增強懲罰</a>
+          <a class="toc-link is-sub" href="#skinner-schedules">增強時制 FI/FR/VI/VR</a>
+          <a class="toc-link is-sub" href="#skinner-applied">塑造、代幣法與功能分析</a>
+        </li>
+        <li class="toc-group">
+          <a class="toc-link is-head t-synth" href="#part-4">Part 4｜簡答與申論題庫</a>
+          <a class="toc-link is-sub" href="#qa-short">高頻簡答題 (8 題)</a>
+          <a class="toc-link is-sub" href="#qa-essay">必考申論應用 (8 題)</a>
+        </li>
+      </ul>
+    </nav>
+
+    <main id="main-content" class="doc">
+      <!-- Cover Hero -->
+      <section class="hero-sheet">
+        <div class="hero-kicker">PERSONALITY PSYCHOLOGY FINALS REVIEW</div>
+        <h1>性格心理學期末複習講義：簡答與申論專攻版</h1>
+        <p class="hero-lead">
+          完整重整授課投影片 199 頁核心脈絡，將零散的英文片段與課堂例子轉化為「可直接默寫上考卷」的定義、因果機制與實戰擬答。支援背誦遮罩自測與 A4 分頁列印匯入 GoodNotes。
+        </p>
+        <div class="pill-row">
+          <span class="pill p-erikson">1. Erik Erikson｜心理社會八階段</span>
+          <span class="pill p-rogers">2. Carl Rogers｜自我與個人中心</span>
+          <span class="pill p-skinner">3. B.F. Skinner｜操作制約與行為矯治</span>
+          <span class="pill p-synth">4. 16 題精選簡答與申論擬答</span>
+        </div>
+      </section>
+
+      <!-- ==================== PART 0 ==================== -->
+      <section id="part-0" class="unit-section">
+        <div class="unit-banner u-synth">
+          <div class="unit-tag">Part 0 · Synthesis & Exam Strategy</div>
+          <h2>全範圍鳥瞰與三大理論終極比較</h2>
+          <p>跨學派大申論題的萬用骨幹：先看懂三位大師怎麼從不同角度切入「人為什麼變成現在這樣」。</p>
+        </div>
+
+        <article id="writing-guide" class="card">
+          <h3>簡答與申論黃金三步寫作法</h3>
+          <p>改考卷的教授與助教通常按關鍵詞給分。不論題目怎麼變化，按照以下三步下筆最穩：</p>
+          <ol>
+            <li><strong>第一步｜定義破題（必寫中英文專有名詞）</strong>：第一句直接寫出概念的中英文對照、提出學者與核心意義（例如：<span class="cloze" tabindex="0" role="button" aria-pressed="false">負增強（Negative Reinforcement）</span>是在行為後「移除嫌惡刺激」，使該行為頻率「增加」）。</li>
+            <li><strong>第二步｜機制展開（寫出因果鏈）</strong>：交代「什麼條件 → 產生什麼心理歷程 → 導致什麼行為結果」，不可只背名詞不寫邏輯。</li>
+            <li><strong>第三步｜實例與簡評（優先用課堂實例）</strong>：補上投影片的經典例子（例如怕狗過馬路、自認用功卻考差、教室嘔吐免寫作業），申論題結尾補上 1～2 句評價或跨學派比較。</li>
+          </ol>
+          <div class="callout c-synth">
+            <strong class="c-title">考前使用建議</strong>
+            點擊上方「開啟背誦遮罩」，所有粗體關鍵詞會暫時隱藏，可邊讀邊考自己，點一下個別遮罩即可翻開確認；按下「列印 / 存成 PDF」會自動展開全部題庫擬答並取消遮罩，直接輸出乾淨的 A4 講義進 GoodNotes 畫重點。
+          </div>
+        </article>
+
+        <article id="big-table" class="card">
+          <h3>三大理論終極比較表（跨學派申論必備）</h3>
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="cap-big-compare">
+            <table>
+              <caption id="cap-big-compare">Erikson、Rogers 與 Skinner 核心觀點比較表</caption>
+              <thead>
+                <tr>
+                  <th scope="col">比較維度</th>
+                  <th scope="col">Erik Erikson（心理社會發展論）</th>
+                  <th scope="col">Carl Rogers（人本／個人中心）</th>
+                  <th scope="col">B.F. Skinner（激進行為主義）</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">學派定位</th>
+                  <td>新精神分析／自我心理學（Ego Psychology）</td>
+                  <td>人本主義心理學（Humanistic Psychology）</td>
+                  <td>行為主義／操作制約（Operant Conditioning）</td>
+                </tr>
+                <tr>
+                  <th scope="row">人性觀</th>
+                  <td>具發展適應潛能，終生在社會互動中面對危機與成長</td>
+                  <td><span class="cloze" tabindex="0" role="button" aria-pressed="false">人性本善</span>、基本健康且積極向上（獅子比喻與臨床觀察）</td>
+                  <td>中性可塑、生而平等；人由環境與學習歷史所塑造</td>
+                </tr>
+                <tr>
+                  <th scope="row">核心動力</th>
+                  <td>解決各階段心理社會任務，建立自我認同與人生統整</td>
+                  <td><span class="cloze" tabindex="0" role="button" aria-pressed="false">自我實現傾向（Tendency toward Self-Actualization）</span></td>
+                  <td>追求增強物（Reinforcer）、避開嫌惡刺激；受後果控制</td>
+                </tr>
+                <tr>
+                  <th scope="row">決定因素</th>
+                  <td><span class="cloze" tabindex="0" role="button" aria-pressed="false">個體與社會環境之互動</span></td>
+                  <td><span class="cloze" tabindex="0" role="button" aria-pressed="false">主觀知覺與自我概念（現象學觀點）</span></td>
+                  <td><span class="cloze" tabindex="0" role="button" aria-pressed="false">外在環境與行為後果</span>（視內在世界為「前科學的」）</td>
+                </tr>
+                <tr>
+                  <th scope="row">人格結構</th>
+                  <td>跨生命週期的 8 個連續發展階段（前 4 對應 Freud，後 4 獨創）</td>
+                  <td><span class="cloze" tabindex="0" role="button" aria-pressed="false">自我（The Self / Self-Concept）</span>：含真實我與理想我</td>
+                  <td>不談內在結構；聚焦可觀察、可測量的行為反應頻率</td>
+                </tr>
+                <tr>
+                  <th scope="row">困擾成因</th>
+                  <td>發展任務受挫產生負面結果（如不信任、角色混淆、絕望）</td>
+                  <td>有條件正向關懷形成<span class="cloze" tabindex="0" role="button" aria-pressed="false">被愛的條件</span>、不協調引發防衛惡性循環</td>
+                  <td>正常行為未獲增強或受懲罰；不良行為被不經意正／負增強</td>
+                </tr>
+                <tr>
+                  <th scope="row">衡鑑工具</th>
+                  <td>生命發展任務與認同探索歷程評估</td>
+                  <td><span class="cloze" tabindex="0" role="button" aria-pressed="false">Q 分類法（Q-Sort, Stephenson, 1935）</span>：100 張卡分 9 等級</td>
+                  <td><span class="cloze" tabindex="0" role="button" aria-pressed="false">功能分析（Functional Analysis）</span>：頻率、情境、增強物</td>
+                </tr>
+                <tr>
+                  <th scope="row">改變取向</th>
+                  <td>協助探索角色認同、建立親密關係與回顧接納人生</td>
+                  <td><span class="cloze" tabindex="0" role="button" aria-pressed="false">案主中心治療</span>：真誠、準確同理、無條件正向關懷＋反射</td>
+                  <td>行為矯治：正增強、連續漸進法（Shaping）、代幣法</td>
+                </tr>
+                <tr>
+                  <th scope="row">限制與演變</th>
+                  <td>階段與年齡劃分偏理想化，跨文化彈性仍須考量</td>
+                  <td>治療三條件在後續研究修正為<span class="cloze" tabindex="0" role="button" aria-pressed="false">必要但非充分條件</span></td>
+                  <td>被批過度操控、動物實驗類推限制；演變為<span class="cloze" tabindex="0" role="button" aria-pressed="false">認知行為取向</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- ==================== PART 1: ERIKSON ==================== -->
+      <section id="part-1" class="unit-section page-break">
+        <div class="unit-banner u-erikson">
+          <div class="unit-tag">Part 1 · Psychosocial Development</div>
+          <h2>Erik Erikson — 心理社會發展階段（1902–1994）</h2>
+          <p>從「局外人」的自身認同危機出發，把 Freud 的兒童期理論拓展至出生到老年的全生命週期。</p>
+        </div>
+
+        <article id="erikson-bio" class="card">
+          <h3>1.1 生平背景與 Freud 的理論差異</h3>
+          <div class="grid-2">
+            <div class="mini-box">
+              <h4>生平關鍵脈絡（為何最重視認同？）</h4>
+              <ul>
+                <li>生於德國，丹麥裔生父於出生前遺棄母親；猶太母親獨力撫養三年後，改嫁兒科醫師 <strong>Dr. Theodor Homberger</strong>。</li>
+                <li>外貌高大藍眼，不像猶太人、卻也不被非猶太群體完全接納，長期像個<span class="cloze" tabindex="0" role="button" aria-pressed="false">局外人（Outsider）</span>。</li>
+                <li>早年學業普通、偏向藝術家、難以配合制式紀律。</li>
+                <li>18–25 歲在歐洲流浪（逛美術館、睡橋下），經歷嚴重<span class="cloze" tabindex="0" role="button" aria-pressed="false">認同危機（Identity crisis）</span>，伴隨焦慮與恐慌。</li>
+                <li>後接受精神分析訓練、娶舞蹈老師，移民美國並改姓 <strong>Erikson</strong>（象徵重塑自我）。</li>
+              </ul>
+            </div>
+            <div class="mini-box">
+              <h4>與 Freud 理論的核心差異（簡答常考）</h4>
+              <ul>
+                <li><strong>全生命週期 8 階段</strong>：<span class="cloze" tabindex="0" role="button" aria-pressed="false">前 4 階段對應 Freud</span> 性心理發展，但 <span class="cloze" tabindex="0" role="button" aria-pressed="false">後 4 階段為 Erikson 獨創</span>，延伸至青春期、成年、中年與老年。</li>
+                <li><strong>動力來源不同</strong>：Freud 重性驅力與潛意識，Erikson 強調<span class="cloze" tabindex="0" role="button" aria-pressed="false">個體與社會環境之互動</span>。</li>
+                <li><strong>雙向結果（Task Outcome）</strong>：每一階段都須面對發展任務，依互動經驗產出<strong>正面結果（positive）</strong>或<strong>負面結果（negative）</strong>。</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- SVG Diagram 1: Erikson 8 Stages -->
+        <div class="diagram-box">
+          <div class="diagram-title">圖解 1｜Erikson 八大心理社會發展階段生命軸</div>
+          <svg viewBox="0 0 840 245" role="img" aria-label="Erikson 八大心理社會發展階段時間軸，包含前四階對應 Freud，第五階為認同轉折，後三階延伸至老年">
+            <defs>
+              <marker id="arrow-er" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#9A4A2E" />
+              </marker>
+            </defs>
+            <!-- Group brackets -->
+            <rect x="14" y="14" width="398" height="32" rx="6" fill="#FBF2EE" stroke="#E8C5B8" />
+            <text x="213" y="34" text-anchor="middle" font-size="12" font-weight="700" fill="#9A4A2E">前 4 階段：對應 Freud 兒童期發展（0–11 歲）</text>
+
+            <rect x="424" y="14" width="402" height="32" rx="6" fill="#F4EFE5" stroke="#C9BFA9" />
+            <text x="625" y="34" text-anchor="middle" font-size="12" font-weight="700" fill="#5B564E">後 4 階段：Erikson 獨創延伸至全生命週期（12 歲以上）</text>
+
+            <!-- Timeline axis -->
+            <line x1="25" y1="125" x2="815" y2="125" stroke="#9A4A2E" stroke-width="2.5" marker-end="url(#arrow-er)" />
+
+            <!-- 8 nodes -->
+            <!-- S1 -->
+            <rect x="16" y="60" width="90" height="54" rx="6" fill="#FFFFFF" stroke="#E8C5B8" />
+            <text x="61" y="77" text-anchor="middle" font-size="11" font-weight="700" fill="#9A4A2E">S1 (0-1)</text>
+            <text x="61" y="93" text-anchor="middle" font-size="11" font-weight="700" fill="#1F1D1A">信任 vs 不信任</text>
+            <text x="61" y="107" text-anchor="middle" font-size="9.5" fill="#5B564E">安全感 Secure</text>
+            <circle cx="61" cy="125" r="5" fill="#9A4A2E" />
+
+            <!-- S2 -->
+            <rect x="116" y="138" width="94" height="58" rx="6" fill="#FFFFFF" stroke="#E8C5B8" />
+            <text x="163" y="155" text-anchor="middle" font-size="11" font-weight="700" fill="#9A4A2E">S2 (1-3)</text>
+            <text x="163" y="171" text-anchor="middle" font-size="11" font-weight="700" fill="#1F1D1A">自主 vs 羞怯</text>
+            <text x="163" y="186" text-anchor="middle" font-size="9.5" fill="#5B564E">如廁訓練獨立</text>
+            <circle cx="163" cy="125" r="5" fill="#9A4A2E" />
+
+            <!-- S3 -->
+            <rect x="218" y="60" width="92" height="54" rx="6" fill="#FFFFFF" stroke="#E8C5B8" />
+            <text x="264" y="77" text-anchor="middle" font-size="11" font-weight="700" fill="#9A4A2E">S3 (3-5)</text>
+            <text x="264" y="93" text-anchor="middle" font-size="11" font-weight="700" fill="#1F1D1A">主動 vs 罪惡</text>
+            <text x="264" y="107" text-anchor="middle" font-size="9.5" fill="#5B564E">力量 Powerful</text>
+            <circle cx="264" cy="125" r="5" fill="#9A4A2E" />
+
+            <!-- S4 -->
+            <rect x="318" y="138" width="96" height="58" rx="6" fill="#FFFFFF" stroke="#E8C5B8" />
+            <text x="366" y="155" text-anchor="middle" font-size="11" font-weight="700" fill="#9A4A2E">S4 (6-11)</text>
+            <text x="366" y="171" text-anchor="middle" font-size="11" font-weight="700" fill="#1F1D1A">勤奮 vs 自卑</text>
+            <text x="366" y="186" text-anchor="middle" font-size="9.5" fill="#5B564E">學校成功/Adler</text>
+            <circle cx="366" cy="125" r="5" fill="#9A4A2E" />
+
+            <!-- S5 Highlight -->
+            <rect x="422" y="54" width="104" height="60" rx="6" fill="#9A4A2E" />
+            <text x="474" y="72" text-anchor="middle" font-size="11" font-weight="700" fill="#FBF2EE">S5 (12-18) 核心</text>
+            <text x="474" y="88" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">認同 vs 混淆</text>
+            <text x="474" y="104" text-anchor="middle" font-size="9.5" fill="#FBF2EE">身體/認知/社會轉變</text>
+            <circle cx="474" cy="125" r="6.5" fill="#9A4A2E" stroke="#FFFFFF" stroke-width="2" />
+
+            <!-- S6 -->
+            <rect x="532" y="138" width="92" height="58" rx="6" fill="#FFFFFF" stroke="#E8C5B8" />
+            <text x="578" y="155" text-anchor="middle" font-size="11" font-weight="700" fill="#9A4A2E">S6 (19-40)</text>
+            <text x="578" y="171" text-anchor="middle" font-size="11" font-weight="700" fill="#1F1D1A">親密 vs 孤立</text>
+            <text x="578" y="186" text-anchor="middle" font-size="9.5" fill="#5B564E">承諾與愛 Love</text>
+            <circle cx="578" cy="125" r="5" fill="#9A4A2E" />
+
+            <!-- S7 -->
+            <rect x="630" y="60" width="94" height="54" rx="6" fill="#FFFFFF" stroke="#E8C5B8" />
+            <text x="677" y="77" text-anchor="middle" font-size="11" font-weight="700" fill="#9A4A2E">S7 (40-64)</text>
+            <text x="677" y="93" text-anchor="middle" font-size="11" font-weight="700" fill="#1F1D1A">生產力 vs 停滯</text>
+            <text x="677" y="107" text-anchor="middle" font-size="9.5" fill="#5B564E">付出與傳承 Give</text>
+            <circle cx="677" cy="125" r="5" fill="#9A4A2E" />
+
+            <!-- S8 -->
+            <rect x="730" y="138" width="96" height="58" rx="6" fill="#FFFFFF" stroke="#E8C5B8" />
+            <text x="778" y="155" text-anchor="middle" font-size="11" font-weight="700" fill="#9A4A2E">S8 (&gt;65)</text>
+            <text x="778" y="171" text-anchor="middle" font-size="11" font-weight="700" fill="#1F1D1A">統整 vs 絕望</text>
+            <text x="778" y="186" text-anchor="middle" font-size="9.5" fill="#5B564E">生命禮物/死亡</text>
+            <circle cx="778" cy="125" r="5" fill="#9A4A2E" />
+
+            <text x="420" y="226" text-anchor="middle" font-size="11" fill="#5B564E">記憶口訣：安全(1) → 獨立(2) → 力量(3) → 好孩子(4) → 我是誰(5) → 去愛(6) → 付出(7) → 收下生命禮物(8)</text>
+          </svg>
+        </div>
+
+        <article id="erikson-table" class="card">
+          <h3>1.2 八大心理社會發展階段總覽表</h3>
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="cap-erikson-8">
+            <table>
+              <caption id="cap-erikson-8">Erikson 八大發展階段年齡、核心訴求、關鍵任務與正負向結果</caption>
+              <thead>
+                <tr>
+                  <th scope="col">階段／年齡</th>
+                  <th scope="col">核心訴求（Question）</th>
+                  <th scope="col">發展危機（中英）</th>
+                  <th scope="col">正面結果</th>
+                  <th scope="col">負面結果</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Stage 1<br>0–1 歲</th>
+                  <td><em>How can I be secure?</em></td>
+                  <td><span class="cloze" tabindex="0" role="button" aria-pressed="false">Trust 信任 vs. Mistrust 不信任</span></td>
+                  <td>信任：世界安全、他人可靠有愛、環境可預測</td>
+                  <td>不信任：父母不可靠、拒絕或傷害嬰兒</td>
+                </tr>
+                <tr>
+                  <th scope="row">Stage 2<br>1–3 歲</th>
+                  <td><em>How can I be independent?</em></td>
+                  <td><span class="cloze" tabindex="0" role="button" aria-pressed="false">Autonomy 自主 vs. Shame &amp; Doubt 羞怯懷疑</span></td>
+                  <td>自主：自己吃飯穿鞋走路，相信能獨立行動</td>
+                  <td>羞怯懷疑：如廁訓練被吼罵，懷疑自己不能自主</td>
+                </tr>
+                <tr>
+                  <th scope="row">Stage 3<br>3–5 歲</th>
+                  <td><em>How can I be powerful?</em></td>
+                  <td><span class="cloze" tabindex="0" role="button" aria-pressed="false">Initiative 主動 vs. Guilt 罪惡感</span></td>
+                  <td>樂於主動、追求目標達成（如幫忙放碗筷洗澡水）</td>
+                  <td>有罪惡感、退縮不敢嘗試任何事</td>
+                </tr>
+                <tr>
+                  <th scope="row">Stage 4<br>6–11 歲</th>
+                  <td><em>How can I be good?</em><br>(課業/好孩子)</td>
+                  <td><span class="cloze" tabindex="0" role="button" aria-pressed="false">Industry 勤奮 vs. Inferiority 自卑</span></td>
+                  <td>勤奮：投入課業與交友並感到自豪</td>
+                  <td>自卑（<span class="cloze" tabindex="0" role="button" aria-pressed="false">Adler's inferiority complex</span>），覺得無法完成任何事</td>
+                </tr>
+                <tr>
+                  <th scope="row">Stage 5<br>12–18 歲</th>
+                  <td><em>How do I fit into the adult world? Who am I?</em></td>
+                  <td><span class="cloze" tabindex="0" role="button" aria-pressed="false">Ego-Identity 自我認同 vs. Role-Confusion 角色混淆</span></td>
+                  <td>明確認同：知道自己是誰，對未來規劃有自信</td>
+                  <td>角色混淆：不知所屬與方向，可能從學校中輟退縮</td>
+                </tr>
+                <tr>
+                  <th scope="row">Stage 6<br>19–40 歲</th>
+                  <td><em>How can I love?</em></td>
+                  <td><span class="cloze" tabindex="0" role="button" aria-pressed="false">Intimacy 親密 vs. Isolation 孤立</span></td>
+                  <td>親密：能愛人、建立承諾與有意義的親密關係</td>
+                  <td>孤立：逃避親密關係</td>
+                </tr>
+                <tr>
+                  <th scope="row">Stage 7<br>40–64 歲</th>
+                  <td><em>How can I give?</em></td>
+                  <td><span class="cloze" tabindex="0" role="button" aria-pressed="false">Generativity 生產力 vs. Stagnation 停滯</span></td>
+                  <td>有生產力：養育子女、對工作家庭與社會付出</td>
+                  <td>停滯：對工作人際喪失興趣，感覺人生無意義</td>
+                </tr>
+                <tr>
+                  <th scope="row">Stage 8<br>&gt; 65 歲</th>
+                  <td><em>How can I receive a gift (the gift of life)?</em></td>
+                  <td><span class="cloze" tabindex="0" role="button" aria-pressed="false">Ego Integrity 自我統整 vs. Despair 絕望</span></td>
+                  <td>自我統整：回顧接納一生選擇，有意義感與滿意</td>
+                  <td>絕望：人生悲苦、恐懼死亡、憎恨生命</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article id="erikson-detail" class="card">
+          <h3>1.3 申論必寫的逐階細節與課堂實例</h3>
+          <ul>
+            <li><strong>Stage 1（0–1 歲）</strong>：嬰兒雖毫無防衛能力（defenseless），但能號令母親照顧；父母透過餵奶、換尿布，讓陌生世界轉為安全、可預測（predictable）。</li>
+            <li><strong>Stage 2（1–3 歲）</strong>：學走路、探索環境，父母須有耐心「不要什麼都代勞」（自己吃飯、穿鞋、脫衣）。關鍵點是<span class="cloze" tabindex="0" role="button" aria-pressed="false">如廁訓練（Toilet Training）</span>，若被吼罵就會一直懷疑自己：<em>"I cannot and should not act on my own."</em></li>
+            <li><strong>Stage 3（3–5 歲）</strong>：認知、語言、肢體能力崛起，開始「想征服世界」（對比 1.5 歲無意識把手錶沖馬桶 vs. 4 歲的有目的行動）。父母若鼓勵控制環境（幫忙放碗筷、放洗澡水），便培養主動性；否則產生罪惡感（will not try anything）。</li>
+            <li><strong>Stage 4（6–11 歲）</strong>：接受讀寫算（reading, writing, arithmetic）訓練，進入學校面對課業、新規則與合作。需要「父母鼓勵、老師關心、同儕接納」，且<strong>必須在學校或操場嚐到成功的滋味</strong>；失敗則形成 Adler 所說的自卑情結。</li>
+            <li><strong>Stage 5（12–18 歲｜Erikson 最感興趣）</strong>：同時經歷三大轉變——<span class="cloze" tabindex="0" role="button" aria-pressed="false">身體（Body：成人般身形）、認知（Cognition：抽象思考）、社會（Society：期待做決定與表達意見）</span>。青少年受同儕影響，在群體中嘗試各種身分標籤（如「funny one」、「studious one」）；失敗會導致中輟退縮（Withdraw from school）。</li>
+            <li><strong>Stage 6（19–40 歲）</strong>：年輕成人學習愛、性關係與<span class="cloze" tabindex="0" role="button" aria-pressed="false">承諾（commitment）</span>，建立深度有意義的關係；反之陷入孤立。</li>
+            <li><strong>Stage 7（40–64 歲）</strong>：中年成人透過養育子女與工作貢獻社會，關注能留下什麼樣的<span class="cloze" tabindex="0" role="button" aria-pressed="false">傳承（legacy）</span>；否則落入停滯與無意義感。</li>
+            <li><strong>Stage 8（&gt; 65 歲）</strong>：面對<strong>退休帶來的五大失落</strong>（1. 與社會疏離、2. 無用感、3. 父母職責結束、4. 意見不再被需要、5. 生理衰退無用感）及<strong>死亡議題</strong>。能否接受過往發生的事件與做過的選擇（accept the course of events, the choices made），決定了統整或絕望。</li>
+          </ul>
+          <div class="callout c-erikson">
+            <strong class="c-title">課堂《All 8 Stages: A Song》一句話記憶串聯</strong>
+            1. 嬰兒換尿布找安全 → 2. 學走路尿尿訓練怕被罵 → 3. 一直問「為什麼」想自己來 → 4. 學校學規則與新朋友 → 5. 青少年選角色找自己 → 6. 尋找生命中的愛 → 7. 為孩子家庭工作留傳承 → 8. 回顧一生。
+          </div>
+        </article>
+      </section>
+
+      <!-- ==================== PART 2: ROGERS ==================== -->
+      <section id="part-2" class="unit-section page-break">
+        <div class="unit-banner u-rogers">
+          <div class="unit-tag">Part 2 · Humanistic &amp; Person-Centered Theory</div>
+          <h2>Carl Rogers — 人本主義與個人中心理論（1902–1987）</h2>
+          <p>相信人性本善且具備自我實現的內在驅力，關鍵在於從當事人的主觀世界理解「自我」如何與「經驗」拉扯。</p>
+        </div>
+
+        <article id="rogers-core" class="card">
+          <h3>2.1 生平與三大核心哲學預設</h3>
+          <p>Rogers 生於美國排行老四，父親為成功工程師、母親為虔誠基督徒，嚴格禁止跳舞、看電影或玩樂，使他童年孤獨害羞、喜歡閱讀字典百科。大學從農學轉神學再轉心理學，<strong>1945 年於芝加哥大學成立諮商中心</strong>。</p>
+          <ul>
+            <li><strong>1. 自我實現傾向（Tendency toward Self-Actualization）</strong>：為什麼人會發展複雜認知、走向獨立、嬰孩跌倒再站起、為未來奮鬥並不斷創造？答案是所有生物共同的基本傾向——實現內在潛能，<span class="cloze" tabindex="0" role="button" aria-pressed="false">Be the best that one can be</span>。生命是主動歷程，就像海邊迎向惡劣環境仍挺直生長的大樹。</li>
+            <li><strong>2. 現象學觀點（Phenomenological Perspective）</strong>：每個人都活在自己主觀的世界中，要了解人格必須<strong>完全站在當事人立場，從其主觀知覺與意識出發</strong>。客觀相同的環境，人們的知覺與反應卻不同（例：對「成功」的定義不同、同一家庭中手足經驗迥異、以及 <span class="cloze" tabindex="0" role="button" aria-pressed="false">PTSD</span> 臨床上必須重視案主觀點）。</li>
+            <li><strong>3. 人性本善（People = Basically Good and Healthy）</strong>：
+              <ul>
+                <li><strong>獅子比喻</strong>：獅子是掠食者，但只在飢餓時才捕獵，其餘時間非常充滿愛與照顧（loving and caring）。</li>
+                <li><strong>臨床經驗名言（Rogers, 1961, p. 27）</strong>：即使有些人表現出殘酷與破壞行為，心理治療時仍能在他們內心深處發現強烈正向、<span class="cloze" tabindex="0" role="button" aria-pressed="false">向善的力量</span>，正如你我一樣。</li>
+              </ul>
+            </li>
+          </ul>
+        </article>
+
+        <article id="rogers-self" class="card">
+          <h3>2.2 人格核心「自我（The Self）」與 Q 分類法（Q-Sort）</h3>
+          <p>自我（The Self，與 <strong>Self-Concept 自我概念</strong> 交替使用）是個人意識中對自己各方面的主觀印象（I am / I am not / I can / I cannot），僅人類如此關注自我（投影片舉例：狗無法認出鏡中的自己，但 4 個月大嬰兒可以），且<strong>自我概念會直接引導行為</strong>（自認不受歡迎就不去派對；相信讀書能考好就會念書）。</p>
+          <div class="grid-2">
+            <div class="mini-box">
+              <h4>真實我（Real Self / Actual Self）</h4>
+              <p>「主觀覺得自己現在是什麼樣子」（<em>What I think I am like</em>）。<strong>關鍵考點：真實我不見得反映客觀現實</strong>（如成功受敬重的人卻自覺失敗；甲自覺強壯能幹、乙自覺軟弱無用，兩人知覺與行為大不相同）。</p>
+            </div>
+            <div class="mini-box">
+              <h4>理想我（Ideal Self）</h4>
+              <p>「我希望／應該成為什麼樣的自己」（<em>I should be...</em>）。真實我（I am）與理想我（I should）<strong>越接近越快樂滿足；距離越遠越不快樂不滿足</strong>。</p>
+            </div>
+          </div>
+          <div class="callout c-rogers">
+            <strong class="c-title">衡鑑工具：Q 分類法（Q-Sort, Stephenson, 1935）</strong>
+            給受試者看 <span class="cloze" tabindex="0" role="button" aria-pressed="false">100 張性格描述卡片</span>（如 "I have a great deal of confidence in my abilities"），分成 <span class="cloze" tabindex="0" role="button" aria-pressed="false">9 個等級</span>（最不像我 ～ 最像我），分別做「真實我 Q-sort」與「理想我 Q-sort」。<strong>心理治療有效後，兩份排序應變得越來越相似。</strong>
+          </div>
+        </article>
+
+        <!-- SVG Diagram 2: Rogers Incongruence vs Therapy -->
+        <div class="diagram-box">
+          <div class="diagram-title">圖解 2｜Rogers 核心機制：不協調的惡性循環 vs. 案主中心治療的復原路徑</div>
+          <svg viewBox="0 0 840 275" role="img" aria-label="比較不協調引發否認與知覺扭曲的惡性循環，以及治療三條件促進自我實現的過程">
+            <defs>
+              <marker id="arrow-ro" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2B6852" />
+              </marker>
+              <marker id="arrow-bad" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#8E2C24" />
+              </marker>
+            </defs>
+
+            <!-- Left Panel: Vicious Cycle -->
+            <rect x="14" y="14" width="398" height="246" rx="10" fill="#FDF1F0" stroke="#E7BFBB" />
+            <text x="213" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="#8E2C24">路徑 A：有條件正向關懷 → 防衛惡性循環</text>
+
+            <rect x="44" y="52" width="338" height="36" rx="6" fill="#FFFFFF" stroke="#E7BFBB" />
+            <text x="213" y="74" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1F1D1A">有條件正向關懷 → 形成「被愛的條件」</text>
+
+            <line x1="213" y1="88" x2="213" y2="104" stroke="#8E2C24" stroke-width="2" marker-end="url(#arrow-bad)" />
+
+            <rect x="44" y="106" width="338" height="38" rx="6" fill="#FFFFFF" stroke="#E7BFBB" />
+            <text x="213" y="129" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8E2C24">自我概念 ≠ 現實經驗（不協調 Incongruence）→ 焦慮</text>
+
+            <line x1="213" y1="144" x2="213" y2="160" stroke="#8E2C24" stroke-width="2" marker-end="url(#arrow-bad)" />
+
+            <rect x="34" y="162" width="168" height="44" rx="6" fill="#FFFFFF" stroke="#E7BFBB" />
+            <text x="118" y="180" text-anchor="middle" font-size="11" font-weight="700" fill="#1F1D1A">1) 否認 Denial</text>
+            <text x="118" y="196" text-anchor="middle" font-size="9.5" fill="#5B564E">含 Freud 否認＋壓抑</text>
+
+            <rect x="224" y="162" width="168" height="44" rx="6" fill="#FFFFFF" stroke="#E7BFBB" />
+            <text x="308" y="180" text-anchor="middle" font-size="11" font-weight="700" fill="#1F1D1A">2) 知覺扭曲 Distortion</text>
+            <text x="308" y="196" text-anchor="middle" font-size="9.5" fill="#5B564E">老師不公 / 只是運氣好</text>
+
+            <rect x="44" y="218" width="338" height="30" rx="6" fill="#8E2C24" />
+            <text x="213" y="237" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">惡性循環：自我與經驗距離更大 → 更焦慮 → 更防衛</text>
+
+            <!-- Right Panel: Growth & Therapy -->
+            <rect x="428" y="14" width="398" height="246" rx="10" fill="#EEF6F2" stroke="#B8DACB" />
+            <text x="627" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="#2B6852">路徑 B：無條件正向關懷 &amp; 案主中心治療</text>
+
+            <rect x="444" y="52" width="366" height="58" rx="6" fill="#FFFFFF" stroke="#B8DACB" />
+            <text x="627" y="71" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B6852">三大核心條件（搭配「反射 Reflection」技巧）</text>
+            <text x="627" y="92" text-anchor="middle" font-size="10.4" fill="#1F1D1A">1. 真誠 Congruence ｜ 2. 準確同理 Empathy ｜ 3. 無條件正向關懷</text>
+
+            <line x1="627" y1="110" x2="627" y2="128" stroke="#2B6852" stroke-width="2" marker-end="url(#arrow-ro)" />
+
+            <rect x="444" y="130" width="366" height="44" rx="6" fill="#FFFFFF" stroke="#B8DACB" />
+            <text x="627" y="148" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1F1D1A">無威脅環境 → 接納真實經驗（真實我 ≈ 理想我）</text>
+            <text x="627" y="164" text-anchor="middle" font-size="10" fill="#5B564E">Q-Sort 兩次排序結果趨近一致</text>
+
+            <line x1="627" y1="174" x2="627" y2="194" stroke="#2B6852" stroke-width="2" marker-end="url(#arrow-ro)" />
+
+            <rect x="454" y="196" width="346" height="52" rx="6" fill="#2B6852" />
+            <text x="627" y="218" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">走向自我實現（Self-Actualization）</text>
+            <text x="627" y="236" text-anchor="middle" font-size="10" fill="#EEF6F2">註：後續研究認為三條件為「必要但非充分條件」</text>
+          </svg>
+        </div>
+
+        <article id="rogers-defense" class="card">
+          <h3>2.3 自我一致性、不協調與兩大防衛機制</h3>
+          <ul>
+            <li><strong>自我一致性（Self-Consistency）</strong>：人之所以表現某些行為，是為了使獲得的經驗符合自我概念。<strong>負向自我概念也會自我強化</strong>（如「我是個很混／很自私的人」→ 做出負向行為 → 印證負向自我概念）。<strong>凡與自我概念不一致的經驗皆具威脅性</strong>（經典例：有社交焦慮的人在聚會上竟感到自在，反而感到不安威脅）。</li>
+            <li><strong>不協調（Incongruence）</strong>：自我與現實經驗不一致（例如自我概念「我不討厭人」，現實經驗卻「討厭某人並說朋友壞話」）→ 引發<strong>緊張與焦慮（Tension, Anxiety）</strong> → 啟動防衛機制。</li>
+            <li><strong>兩大防衛機制（Defense Mechanisms）</strong>：
+              <ol>
+                <li><span class="cloze" tabindex="0" role="button" aria-pressed="false">否認（Denial）</span>：完全不接受經驗，使自我免受威脅（例：絕不做健康檢查、絕不承認自己會有負面想法行為）。<strong>必考細節：Rogers 的 Denial 同時包含 Freud 的「否認 denial」與「壓抑 repression」</strong>。</li>
+                <li><span class="cloze" tabindex="0" role="button" aria-pressed="false">知覺的扭曲（Perceptual Distortion）</span>：重新詮釋情境，硬讓自我與經驗一致。雙向經典例：
+                  <ul>
+                    <li>自認「我很用功」卻考很低分 →「老師不公平／別人作弊」。</li>
+                    <li>自認「我很笨」卻考很高分 →「助教眼瞎看錯或想鼓勵我／運氣好」。</li>
+                  </ul>
+                </li>
+              </ol>
+            </li>
+            <li><strong>使用防衛的後果</strong>：造成自我與現實經驗距離更大（更不協調）→ 更多緊張焦慮 → 更依賴防衛機制，陷入<strong>惡性循環</strong>。</li>
+          </ul>
+        </article>
+
+        <article id="rogers-therapy" class="card">
+          <h3>2.4 正向關懷、教養原則與羅傑斯治療</h3>
+          <ul>
+            <li><strong>正向關懷（Positive Regard）</strong>：來自父母或主要照顧者的愛、注意、滋養與接納。</li>
+            <li><strong>無條件的正向關懷（Unconditional Positive Regard）</strong>：無論美醜、聰明笨拙、聽話與否都能獲得愛 → 不擔心失去愛 → 邁向自我實現。</li>
+            <li><strong>有條件的正向關懷（Conditional Positive Regard）</strong>：愛取決於行為表現 → 產生<span class="cloze" tabindex="0" role="button" aria-pressed="false">被愛的條件（Conditions of Worth）</span>（例：考 100 分媽媽才更愛你、你讓我丟臉）→ 無法自我實現。</li>
+          </ul>
+          <div class="callout c-rogers">
+            <strong class="c-title">教養實務必考題（孩子一直打電動怎麼說？）</strong>
+            核心原則：<span class="cloze" tabindex="0" role="button" aria-pressed="false">將子女的某項行為與子女本身分開評論——否定他的問題行為，而非否定他這個人</span>。<br>
+            示範句：<em>"You know mommy and daddy love you, but we really don't like it when you play video games all the time... because..."</em>
+          </div>
+          <h4>羅傑斯治療（Rogerian Therapy）</h4>
+          <ul>
+            <li>又稱：<strong>案主中心（Client-centered）</strong>、<strong>個人中心（Person-centered）</strong>、<strong>非主導式（Non-directive）</strong>。</li>
+            <li>核心技巧：<span class="cloze" tabindex="0" role="button" aria-pressed="false">反射（Reflection）</span>——鏡映式反映個案的思考與情緒溝通。</li>
+            <li>三大必要且充分條件：<strong>(1) <span class="cloze" tabindex="0" role="button" aria-pressed="false">真誠／表裡一致（Congruence）</span></strong>、<strong>(2) <span class="cloze" tabindex="0" role="button" aria-pressed="false">準確同理（Accurate Empathy）</span></strong>、<strong>(3) <span class="cloze" tabindex="0" role="button" aria-pressed="false">無條件的正向關懷</span></strong>。</li>
+            <li><strong>後續研究修正</strong>：後來研究認為這三項是<span class="cloze" tabindex="0" role="button" aria-pressed="false">必要但非充分條件（necessary but insufficient）</span>。</li>
+          </ul>
+        </article>
+      </section>
+
+      <!-- ==================== PART 3: SKINNER ==================== -->
+      <section id="part-3" class="unit-section page-break">
+        <div class="unit-banner u-skinner">
+          <div class="unit-tag">Part 3 · Behaviorism &amp; Operant Conditioning</div>
+          <h2>B.F. Skinner — 行為主義與操作制約（1904–1990）</h2>
+          <p>撇開無法觀測的內在心理世界，專注「環境後果」如何精準控制、預測與塑造人類的行為。</p>
+        </div>
+
+        <article id="skinner-bio" class="card">
+          <h3>3.1 生平、《桃源二村》與行為主義核心主張</h3>
+          <ul>
+            <li><strong>生平背景</strong>：賓州出生長子、父親律師、家規明確嚴格、喜歡實驗；英文系畢業寫作受挫憂鬱，接觸 Pavlov 與 Watson 後改攻科學心理學，任教哈佛研究動物（老鼠與鴿子）。80 多歲仍高度自律（分段睡眠、走一英里上班、每天下午聽音樂作為對自己的正增強、記錄每兩分鐘寫 1 字）。</li>
+            <li><strong>《桃源二村》（Walden Two, 1948）</strong>：1000 人鄉村烏托邦社群小說，集體養育並訓練克制負面情緒與自我控制。核心原則：<span class="cloze" tabindex="0" role="button" aria-pressed="false">Punishment NO，Positive Reinforcement YES</span>。信念是「人生而平等，給對的環境任何人都能成功，改變環境就能改善行為」。</li>
+            <li><strong>行為主義立場（對照創始人 Watson）</strong>：
+              <ul>
+                <li>Watson 名言：只要給對的環境就能塑造成任何想要的人，否認天賦能力遺傳。</li>
+                <li>將潛意識、幻想、感受與內在世界視為<span class="cloze" tabindex="0" role="button" aria-pressed="false">前科學的（Pre-scientific）</span>。</li>
+                <li>研究焦點是<span class="cloze" tabindex="0" role="button" aria-pressed="false">可被觀察、可測量的行為</span>，目標是<strong>控制與預測行為</strong>（動物與人類基本學習歷程相同）。</li>
+                <li><strong>辨別例</strong>："Aaron is happy."（<strong>No</strong>） vs. "Aaron is smiling."（<strong>Yes</strong>，可觀察測量）。</li>
+              </ul>
+            </li>
+            <li><strong>行為受後果控制</strong>：行為原因存在於環境；<strong>增強物（Reinforcer）</strong>是行為反應後發生的事件，控制增強物的人即擁有控制行為的能力（實驗者→食物丸、飼主→食物、父母→微笑與注意、老闆→微笑、注意與加薪）。</li>
+          </ul>
+        </article>
+
+        <article id="skinner-matrix" class="card">
+          <h3>3.2 兩大行為類型、增強與懲罰辨析</h3>
+          <div class="grid-2">
+            <div class="mini-box">
+              <h4>1. 反應性行為（Respondent Behaviors）</h4>
+              <p>對特定刺激產生自主或不可避免的先天生物反應，非後天學習、頻率可預測，對應<strong>古典制約</strong>（例：強光→閉眼、氣球破→驚嚇、切洋蔥→流淚）。</p>
+            </div>
+            <div class="mini-box">
+              <h4>2. 操作性行為（Operant Behaviors）</h4>
+              <p>頻率取決於隨後給予的增強物（例：教狗握手、游泳與推理；兒童在物質［食物糖果玩具］與社會［稱讚］增強下學會自理生活與<span class="cloze" tabindex="0" role="button" aria-pressed="false">延宕滿足 Delay Gratification</span>）。</p>
+            </div>
+          </div>
+
+          <!-- SVG Diagram 3: 2x2 Matrix & Schedules -->
+          <div class="diagram-box">
+            <div class="diagram-title">圖解 3｜Skinner 增強 vs. 懲罰決策矩陣 &amp; 四種部分增強時制抗消弱比較</div>
+            <svg viewBox="0 0 840 248" role="img" aria-label="左側展示正增強、負增強與懲罰對行為頻率的影響，右側比較 FI、FR、VI、VR 的反應速率與抗消弱力">
+              <!-- Left: 2x2 / 3-item behavior consequences -->
+              <rect x="14" y="14" width="420" height="220" rx="8" fill="#EEF3FA" stroke="#BCCDE6" />
+              <text x="224" y="36" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2A4B7C">行為後果怎麼影響頻率？（最常考陷阱區）</text>
+
+              <rect x="28" y="48" width="392" height="50" rx="6" fill="#FFFFFF" stroke="#BCCDE6" />
+              <text x="42" y="68" font-size="11.5" font-weight="700" fill="#2B6852">正增強（Positive）= 給予喜愛刺激 → 行為【增加】</text>
+              <text x="42" y="86" font-size="10.2" fill="#5B564E">例：比賽贏獲稱讚；哭鬧買到玩具（不經意正增強不良行為）</text>
+
+              <rect x="28" y="108" width="392" height="56" rx="6" fill="#FFFFFF" stroke="#2A4B7C" stroke-width="1.5" />
+              <text x="42" y="127" font-size="11.5" font-weight="700" fill="#2A4B7C">負增強（Negative）= 移除嫌惡刺激 → 行為【增加】</text>
+              <text x="42" y="143" font-size="10" fill="#1F1D1A">例：吃止痛藥除痛；畏懼症看到狗過馬路逃避 → 除焦慮 → 畏懼症持續</text>
+              <text x="42" y="156" font-size="9.5" fill="#8E2C24">※ 提醒：「負」不是壞事或減少，是「移除（拿掉）」的意思！</text>
+
+              <rect x="28" y="172" width="392" height="48" rx="6" fill="#FDF1F0" stroke="#E7BFBB" />
+              <text x="42" y="191" font-size="11.5" font-weight="700" fill="#8E2C24">懲罰（Punishment）= 給予嫌惡刺激 → 行為【減少】</text>
+              <text x="42" y="208" font-size="10" fill="#5B564E">例：晚歸被打、罰單（廣義亦含移除正向物，如代幣法扣代幣）</text>
+
+              <!-- Right: Schedule comparison bars -->
+              <rect x="448" y="14" width="378" height="220" rx="8" fill="#FAF8F3" stroke="#E4DDD0" />
+              <text x="637" y="36" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1F1D1A">部分增強時制：抗消弱力與反應穩定度</text>
+
+              <text x="464" y="68" font-size="11" font-weight="700" fill="#1F1D1A">FI 固定時距（月薪）</text>
+              <rect x="464" y="74" width="115" height="14" rx="3" fill="#BCCDE6" />
+              <text x="588" y="85" font-size="10" fill="#5B564E">易學會配速、消弱較快</text>
+
+              <text x="464" y="110" font-size="11" font-weight="700" fill="#1F1D1A">FR 固定比率（業務抽成）</text>
+              <rect x="464" y="116" width="195" height="14" rx="3" fill="#7D9CC8" />
+              <text x="668" y="127" font-size="10" fill="#5B564E">反應速率快於 FI</text>
+
+              <text x="464" y="152" font-size="11" font-weight="700" fill="#1F1D1A">VI 變動時距（釣魚 / IG）</text>
+              <rect x="464" y="158" width="265" height="14" rx="3" fill="#466DA3" />
+              <text x="738" y="169" font-size="10" fill="#5B564E">穩定不易消弱</text>
+
+              <text x="464" y="193" font-size="11" font-weight="700" fill="#2A4B7C">VR 變動比率（老虎機 / 樂透）</text>
+              <rect x="464" y="200" width="342" height="22" rx="4" fill="#2A4B7C" />
+              <text x="635" y="215" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">最有效・最不易消弱（冠軍）</text>
+            </svg>
+          </div>
+
+          <blockquote class="quote-box">
+            <strong>Skinner（1987）對懲罰的批判名言（申論必背）：</strong><br>
+            「懲罰的缺點就是它<span class="cloze" tabindex="0" role="button" aria-pressed="false">有立即之效，卻無長期之果</span>。懲罰造成的反應不是<span class="cloze" tabindex="0" role="button" aria-pressed="false">急著逃跑</span>，就是表現出一種<span class="cloze" tabindex="0" role="button" aria-pressed="false">頑強的冷漠</span>。這種惡果你可以在監獄、學校或任何使用懲罰的地方看到。」
+          </blockquote>
+
+          <div class="callout c-warn">
+            <strong class="c-title">異常／不良行為也是學來的（兩條途徑）</strong>
+            1. <strong>正常行為未獲正增強或反受懲罰</strong>：寫完功課沒有父母注意與稱讚，反而被叫去做家事。<br>
+            2. <strong>不良行為不經意獲得正增強</strong>：扮演生病角色（sick role）換取關愛；或在百貨公司要求買玩具被拒後<span class="cloze" tabindex="0" role="button" aria-pressed="false">躺地大哭 → 媽媽買下玩具</span>，使哭鬧行為再次發生機率增加！
+          </div>
+        </article>
+
+        <article id="skinner-schedules" class="card">
+          <h3>3.3 增強時制（Reinforcement Schedules）</h3>
+          <p>Skinner 一天做 800 顆食物丸太費力，思考「能否少給一些仍維持行為」，且真實生活很少「每次反應都增強」（<strong>連續增強 Continuous Reinforcement</strong>，如嬰兒哭不會每次被抱、報告不會每次高分），因而發展出四種部分增強時制：</p>
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="cap-schedules">
+            <table>
+              <caption id="cap-schedules">Skinner 四大增強時制規則、特徵與生活實例</caption>
+              <thead>
+                <tr>
+                  <th scope="col">時制名稱</th>
+                  <th scope="col">給予規則</th>
+                  <th scope="col">反應特徵與抗消弱力</th>
+                  <th scope="col">課堂經典實例</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">固定時距（Fixed Interval, FI）</th>
+                  <td>固定時間給一次，不論次數（每 20 分鐘給 1 顆）</td>
+                  <td>學會自我配速（pace themselves）</td>
+                  <td>店員領月薪（不論服務多少客人）</td>
+                </tr>
+                <tr>
+                  <th scope="row">固定比率（Fixed Ratio, FR）</th>
+                  <td>固定幾次反應給一次（每 5 次給 1 顆）</td>
+                  <td><span class="cloze" tabindex="0" role="button" aria-pressed="false">反應速率快於固定時距（FI）</span></td>
+                  <td>業務員（賣越多賺越多）</td>
+                </tr>
+                <tr>
+                  <th scope="row">變動時距（Variable Interval, VI）</th>
+                  <td>變動間隔時間出現（3 分、8 分、6 分鐘）</td>
+                  <td>行為反應穩定、不易消弱</td>
+                  <td>釣魚、滑 Facebook / IG</td>
+                </tr>
+                <tr>
+                  <th scope="row">變動比率（Variable Ratio, VR）</th>
+                  <td>變動反應次數出現（10 次、8 次、23 次）</td>
+                  <td><span class="cloze" tabindex="0" role="button" aria-pressed="false">最有效、行為反應最不易消弱</span></td>
+                  <td>吃角子老虎、賽馬、樂透彩</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article id="skinner-applied" class="card">
+          <h3>3.4 行為塑造、應用技術與功能分析</h3>
+          <ul>
+            <li><strong>連續漸進法（Successive Approximation）＝ 行為塑造（Shaping）</strong>：透過漸進過程形塑複雜行為——先增強接近目標的行為，再逐步提高要求，最後僅對最趨近最終目標的行為給予正增強。實例：<span class="cloze" tabindex="0" role="button" aria-pressed="false">嬰兒學說話</span>（先只要發聲就回應，後期採區辨增強只對聽得懂的詞回應）。</li>
+            <li><strong>行為的自我控制（Self-control）</strong>：我們也可以用行為主動去改變外在環境。</li>
+            <li><strong>行為矯治（Behavior Modification）與代幣法（Token Economy）</strong>：主要用於精神病院、監獄等機構；明定規則，出現合宜行為給予可換取糖果、香菸、遊戲、電影或外出時間的代幣，不良行為則收回代幣，維持秩序極有效。</li>
+            <li><strong>衡鑑方式：功能分析（Functional Analysis）三要素與三案例</strong>：
+              <ol>
+                <li>某行為出現的<span class="cloze" tabindex="0" role="button" aria-pressed="false">頻率</span>；2. 行為發生的<span class="cloze" tabindex="0" role="button" aria-pressed="false">情境</span>；3. 與該行為有關的<span class="cloze" tabindex="0" role="button" aria-pressed="false">增強作用（增強物）</span>。</li>
+                <li>案例 1：每週打同學兩次（全班在場）→ 增強物：<strong>注意（Attention）</strong>。</li>
+                <li>案例 2：祖父母來訪時拒吃晚餐（祖父母擔心）→ 增強物：<strong>注意、關愛與點心（attention, care &amp; snacks）</strong>。</li>
+                <li>案例 3：每天在教室嘔吐 → 增強物：<strong>老師讓回家休息免寫作業的特權</strong>。</li>
+              </ol>
+            </li>
+            <li><strong>理論評價與當代趨勢</strong>：實務有效（Effective），但常被批評<span class="cloze" tabindex="0" role="button" aria-pressed="false">過度操控（overly manipulative）</span>，且動物實驗是否可類推至人類（generalizable?）備受討論；當代心理學因納入更多認知考量，已走向<span class="cloze" tabindex="0" role="button" aria-pressed="false">認知行為取向（Cognitive-Behavioral）</span>。</li>
+          </ul>
+        </article>
+      </section>
+
+      <!-- ==================== PART 4: Q&A BANK ==================== -->
+      <section id="part-4" class="unit-section page-break">
+        <div class="unit-banner u-synth">
+          <div class="unit-tag">Part 4 · Exam Practice Bank</div>
+          <h2>簡答與申論實戰題庫（16 題）</h2>
+          <p>每題附「答題骨架」與「考卷滿分擬答」。建議先關起答案在腦中跑過骨架，再點開核對關鍵詞是否寫齊。</p>
+        </div>
+
+        <div id="qa-short" class="qa-header-bar">
+          <h3>A. 高頻簡答題（8 題）</h3>
+        </div>
+        <div class="accordion" id="accordion-short">
+          <details class="qa-item">
+            <summary><span class="qa-badge qb-erikson">Erikson</span><span>簡答 1｜請說明 Erikson 心理社會發展論與 Freud 性心理理論的主要差異為何？</span></summary>
+            <div class="qa-body">
+              <div class="qa-skeleton"><strong>答題骨架：</strong>階段跨度（8 階全生命週期 vs. 兒童至青春期）→ 前 4 對應／後 4 獨創 → 動力差異（個體與社會互動 vs. 性驅力）→ 每階段正負雙向結果。</div>
+              <div class="qa-answer">
+                <p>Erikson 提出八個連續的心理社會發展階段，雖承襲精神分析脈絡，但在兩大核心上與 Freud 不同：第一，<strong>發展跨度延伸至全生命週期</strong>，前四個階段對應 Freud 的性心理階段，後四個階段則為 Erikson 獨創，主張人格發展持續至成年、中年與老年；第二，<strong>發展動力重心轉移</strong>，相較於 Freud 側重內在性驅力與潛意識衝突，Erikson 更強調「個體與社會環境之互動」，認為個體在每一階段都需解決特定任務，並依解決品質導向正面或負面結果。</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="qa-item">
+            <summary><span class="qa-badge qb-erikson">Erikson</span><span>簡答 2｜請說明 Erikson 第 4 階段（勤奮 vs. 自卑）與第 8 階段（自我統整 vs. 絕望）的核心訴求與正負結果。</span></summary>
+            <div class="qa-body">
+              <div class="qa-skeleton"><strong>答題骨架：</strong>S4（6-11 歲，How can I be good?，學校成功滋味，連結 Adler）＋ S8（>65 歲，gift of life，退休失落與死亡）。</div>
+              <div class="qa-answer">
+                <ol>
+                  <li><strong>Stage 4（6–11 歲，Industry 勤奮 vs. Inferiority 自卑）</strong>：核心訴求為 <em>How can I be good?</em>（含課業表現與好孩子期待）。兒童接受讀寫算訓練並進入學校學習規則與合作，需獲得父母鼓勵、老師關心與同儕接納，並在學校或操場嚐到成功滋味。正面結果為勤奮並感到自豪；負面結果則形成類似 <strong>Adler 自卑情結（inferiority complex）</strong>的自卑感，覺得無法完成任何事。</li>
+                  <li><strong>Stage 8（&gt; 65 歲，Ego Integrity 自我統整 vs. Despair 絕望）</strong>：核心訴求為 <em>How can I receive the gift of life?</em>。個體面臨退休後的疏離感、無用感與死亡焦慮。若能回顧並接納一生中的事件與選擇，即獲得自我統整與意義感；反之則陷入絕望、悲苦、恐懼死亡與憎恨生命。</li>
+                </ol>
+              </div>
+            </div>
+          </details>
+
+          <details class="qa-item">
+            <summary><span class="qa-badge qb-rogers">Rogers</span><span>簡答 3｜什麼是 Rogers 的「現象學觀點（Phenomenological Perspective）」？它如何影響我們對人格與 PTSD 的理解？</span></summary>
+            <div class="qa-body">
+              <div class="qa-skeleton"><strong>答題骨架：</strong>知覺主觀性 → 站在當事人立場了解人格 → 客觀相似但主觀不同（成功/手足/PTSD 實例）。</div>
+              <div class="qa-answer">
+                <p>現象學觀點主張每個人都活在自己獨特的主觀世界中，知覺本質上是主觀的，因此要理解一個人的人格，必須完全站在當事人的立場，從其主觀意識與知覺到的經驗出發。即使處於客觀相似的環境（如同一家庭的兄弟姊妹），每個人對家庭經驗與「成功」的詮釋仍截然不同。在 <strong>PTSD（創傷後壓力症候群）</strong>等實務情境中，這代表助人者必須信任並重視案主的主觀經驗與真實感受，而非用外在客觀標準否定其創傷反應。</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="qa-item">
+            <summary><span class="qa-badge qb-rogers">Rogers</span><span>簡答 4｜請解釋「真實我（Real Self）」、「理想我（Ideal Self）」與「Q 分類法（Q-Sort）」如何衡量治療成效。</span></summary>
+            <div class="qa-body">
+              <div class="qa-skeleton"><strong>答題骨架：</strong>真實我主觀性（非必反映現實）＋ 理想我（I should be）＋ 距離決定快樂 ＋ Stephenson (1935) 100 張卡 9 等級療後趨近。</div>
+              <div class="qa-answer">
+                <p>「真實我（Real Self / Actual Self）」是指個人主觀覺得自己是什麼樣子（What I think I am like），重點在於<strong>不見得反映客觀現實</strong>（如受人敬重者卻自覺失敗）；「理想我（Ideal Self）」則是個人希望或認為自己應該成為的樣子（I should be）。兩者距離越近越快樂滿足，距離越遠越痛苦。Stephenson（1935）提出的 <strong>Q 分類法（Q-Sort）</strong>，讓受試者將 100 張性格描述卡片依「最不像我」到「最像我」分成 9 個等級，分別排序真實我與理想我；若心理治療有效，治療後兩份排序會變得越來越相似。</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="qa-item">
+            <summary><span class="qa-badge qb-rogers">Rogers</span><span>簡答 5｜請比較 Rogers 的「否認（Denial）」與「知覺的扭曲（Perceptual Distortion）」，並各舉一例。</span></summary>
+            <div class="qa-body">
+              <div class="qa-skeleton"><strong>答題骨架：</strong>面對不協調焦慮的兩大防衛 → 否認（不接受經驗，含 Freud 否認＋壓抑）vs. 知覺扭曲（重新詮釋情境）。</div>
+              <div class="qa-answer">
+                <p>兩者皆是自我與現實經驗出現「不協調（Incongruence）」引發焦慮時啟動的防衛機制：</p>
+                <ol>
+                  <li><strong>否認（Denial）</strong>：完全拒絕讓威脅自我的經驗進入意識，<strong>同時涵蓋 Freud 的「否認（denial）」與「壓抑（repression）」</strong>。例如害怕生病而絕不做健康檢查，或完全不承認自己會有負面想法。</li>
+                  <li><strong>知覺的扭曲（Perceptual Distortion）</strong>：承認事件發生但重新詮釋情境，使其符合既有自我概念。例如自認「用功」卻考差時歸咎「老師不公平或別人作弊」；自認「很笨」卻考高分時歸因「助教眼瞎或運氣好」。</li>
+                </ol>
+              </div>
+            </div>
+          </details>
+
+          <details class="qa-item">
+            <summary><span class="qa-badge qb-rogers">Rogers</span><span>簡答 6｜請區分「無條件正向關懷」與「被愛的條件」，並說明案主中心治療的三個條件與後續評價。</span></summary>
+            <div class="qa-body">
+              <div class="qa-skeleton"><strong>答題骨架：</strong>無條件 vs. 有條件（Conditions of Worth）→ 治療三條件（Congruence / Accurate Empathy / Unconditional Positive Regard）＋ 反射 → 必要但非充分。</div>
+              <div class="qa-answer">
+                <p>「無條件的正向關懷」是指無論個體表現好壞、聰明或笨拙都能確定獲得愛與接納，使其能自由邁向自我實現；反之，「有條件的正向關懷」將愛綁定於表現（如考 100 分才更愛你），使孩子內化出「被愛的條件（Conditions of Worth）」而無法自我實現。在案主中心治療（非主導式，常運用「反射 Reflection」技巧）中，Rogers 提出治療師須具備三個必要且充分條件：<strong>真誠／表裡一致（Congruence）</strong>、<strong>準確同理（Accurate Empathy）</strong>與<strong>無條件正向關懷</strong>；但後續研究修正指出這三者屬於<strong>「必要但非充分條件（necessary but insufficient）」</strong>。</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="qa-item">
+            <summary><span class="qa-badge qb-skinner">Skinner</span><span>簡答 7｜請區分「負增強」與「懲罰」，並以畏懼症（Phobia）說明負增強如何維持問題行為。</span></summary>
+            <div class="qa-body">
+              <div class="qa-skeleton"><strong>答題骨架：</strong>負增強（移除嫌惡刺激 → 行為增加）vs. 懲罰（給予嫌惡刺激 → 行為減少）→ 怕狗過馬路移除焦慮 → 逃避頻率增加。</div>
+              <div class="qa-answer">
+                <p>兩者對行為頻率的影響完全相反：<strong>負增強（Negative Reinforcement）</strong>是在行為反應後「移除某種嫌惡刺激」，進而使該行為頻率<strong>增加</strong>；<strong>懲罰（Punishment）</strong>則是在行為後「給予嫌惡刺激」，以使該行為頻率<strong>減少</strong>。以維持畏懼症（Maintaining Phobia）為例：怕狗的人看到狗時會產生強烈焦慮（嫌惡刺激），當他選擇「過馬路逃避狗」時，焦慮立刻被移除；因為逃避成功移除了不舒服的感覺，逃避行為受到負增強而頻率增加，導致畏懼症持續存在。</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="qa-item">
+            <summary><span class="qa-badge qb-skinner">Skinner</span><span>簡答 8｜請比較四種部分增強時制（FI / FR / VI / VR）並指出何者最不易消弱；另簡述「功能分析」三要素。</span></summary>
+            <div class="qa-body">
+              <div class="qa-skeleton"><strong>答題骨架：</strong>FI（配速/月薪）、FR（快於 FI/業務）、VI（釣魚/IG）、VR（最有效最抗消弱/老虎機）＋ 功能分析三要素（頻率、情境、增強作用）。</div>
+              <div class="qa-answer">
+                <p>四種部分增強時制如下：<strong>固定時距（FI）</strong>每隔固定時間給一次（如領月薪），易學會自我配速；<strong>固定比率（FR）</strong>每固定反應次數給一次（如業務員），反應速率快於 FI；<strong>變動時距（VI）</strong>以不定間隔時間給予（如釣魚、滑 IG），行為不易消弱；<strong>變動比率（VR）</strong>以不定反應次數給予（如吃角子老虎、樂透彩），因不知何時會中獎，所以<strong>最有效且行為反應最不易消弱</strong>。另外，行為衡鑑的<strong>功能分析（Functional Analysis）</strong>包含三個要素：(1) 某行為出現的頻率、(2) 行為發生的情境、(3) 與該行為有關的增強作用（增強物）。</p>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <div id="qa-essay" class="qa-header-bar">
+          <h3>B. 必考申論與情境應用題（8 題）</h3>
+        </div>
+        <div class="accordion" id="accordion-essay">
+          <details class="qa-item">
+            <summary><span class="qa-badge qb-synth">綜合申論</span><span>申論 1｜試比較 Erikson、Rogers 與 Skinner 三位學者對「人性觀」、「人格／行為主要決定因素」及「心理困擾成因」的核心差異。</span></summary>
+            <div class="qa-body">
+              <div class="qa-skeleton"><strong>答題骨架：</strong>破題定位三學派 → 分別對比三大維度（人性觀、決定因素、困擾成因）並帶入各家代表例 → 總結互補性。</div>
+              <div class="qa-answer">
+                <p>Erikson（新精神分析／自我心理學）、Rogers（人本主義）與 Skinner（激進行為主義）分別從生命歷程、主觀體驗與環境後果切入人格議題，三者在三個核心面向上的差異如下：</p>
+                <ol>
+                  <li><strong>人性觀</strong>：Rogers 堅信「人性本善」與正向健康傾向，如同獅子僅在飢餓時獵食、平時充滿關愛，人類皆有追求自我實現的內在動力；Erikson 採發展適應觀，認為人終其一生在危機中成長，結果可正可負；Skinner 則持中性可塑觀，主張人生而平等（如《桃源二村》），人如同動物般透過後天環境學習塑造行為。</li>
+                  <li><strong>主要決定因素</strong>：Erikson 強調「個體與社會環境的雙向互動」；Rogers 採「現象學觀點」，認為真正決定行動的是當事人的主觀知覺與自我概念（如手足在同一家庭卻有不同經驗）；Skinner 則堅持「外在環境與行為後果決定論」，將內在感受視為前科學的，主張所有行為皆由增強物控制。</li>
+                  <li><strong>心理困擾成因</strong>：Erikson 認為源自特定發展階段危機受挫而留下負面結果（如嬰兒期產生不信任、青少年期陷入角色混淆）；Rogers 認為源自「有條件的正向關懷」建立的被愛條件，造成自我概念與現實經驗「不協調」，引發焦慮與防衛機制惡性循環；Skinner 則認為異常行為同樣是學來的，或是正常行為未獲增強（或反受懲罰），或是不良行為意外獲得正／負增強（如哭鬧買到玩具、逃避維持畏懼症）。</li>
+                </ol>
+                <p>總結而言，三派分別補足了「社會發展脈絡」、「內在主觀感受」與「可觀察環境控制」三個維度。</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="qa-item">
+            <summary><span class="qa-badge qb-erikson">Erikson</span><span>申論 2｜結合 Erikson 的生平背景，說明為何第 5 階段「自我認同 vs. 角色混淆」成為其理論核心，並從身體、認知、社會三面向分析青少年任務。</span></summary>
+            <div class="qa-body">
+              <div class="qa-skeleton"><strong>答題骨架：</strong>生平局外人處境＋歐洲流浪認同危機＋改姓 Erikson → 第 5 階段訴求（Who am I?）→ 身體／認知／社會三大轉變 → 正負結果對比。</div>
+              <div class="qa-answer">
+                <p>Erikson 曾表示第 5 階段（12–18 歲，「自我認同 vs. 角色混淆」）是他最感興趣的階段，這與其自身經歷高度相關。生於德國的他，生父於其出生前便遺棄母親，母親後改嫁兒科醫師 Dr. Homberger；高大藍眼的 Erikson 既不像猶太人，又不完全被非猶太社群接納，長期作為「局外人（Outsider）」。18 至 25 歲他在歐洲流浪期間經歷伴隨焦慮與恐慌的深刻「認同危機（Identity crisis）」，直到完成精神分析訓練並移民美國改姓 Erikson，才完成自我重塑。</p>
+                <p>在理論中，第 5 階段的核心訴求是 <em>"How do I fit into the adult world? / Who am I?"</em>，即將步入成年的青少年必須同時整合三大轉變：(1) <strong>身體（Body）</strong>：出現接近成人的身形變化；(2) <strong>認知（Cognition）</strong>：發展出抽象思考能力，能思考未來與存在；(3) <strong>社會（Society）</strong>：面臨外界期待自己做決定與表達意見的壓力，並深受同儕影響而嘗試不同身分標籤（如「搞笑擔當」、「用功者」）。順利整合者能建立明確認同與未來自信；失敗者則陷入角色混淆，不知自己屬於何處與該往哪裡去，甚至從學校退縮或中輟。</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="qa-item">
+            <summary><span class="qa-badge qb-rogers">Rogers</span><span>申論 3｜為什麼自覺「很混」或「有社交焦慮」的人，有時反而抗拒正向的成功或自在經驗？請以 Self-Consistency 與 Incongruence 理論解析。</span></summary>
+            <div class="qa-body">
+              <div class="qa-skeleton"><strong>答題骨架：</strong>自我一致性原則 → 負向概念也會自我維持 → 不一致經驗＝威脅 → 不協調引發焦慮 → 否認與知覺扭曲 → 惡性循環。</div>
+              <div class="qa-answer">
+                <p>依照 Rogers 的「自我一致性（Self-Consistency）」理論，人之所以表現特定行為，是為了使所獲得的經驗能與既有的自我概念相符，因此人們會主動尋找符合自我概念的經驗。即使個人持有負向自我概念（例如「我是個很混的人」或「我有社交焦慮」），也會傾向做出與之相符的負向行為來維持一致性。</p>
+                <p>因此，<strong>凡是與既有自我概念不一致的經驗，對個體而言都具有威脅性</strong>。當社交焦慮者在聚會上意外感到自在、或自認很笨的人考了高分，這種「正面經驗」反而讓自我系統陷入「不協調（Incongruence）」並引發緊張與焦慮。為保護自我免受威脅，個體會啟動防衛機制：例如以<strong>知覺的扭曲（Perceptual Distortion）</strong>重新詮釋情境，把高分解讀成「助教眼瞎或只是運氣好」；或以<strong>否認（Denial）</strong>拒絕承認該經驗。雖然短期減輕焦慮，卻使自我與現實經驗距離更大、更加不協調，導致焦慮加劇並更頻繁防衛，形成難以打破的惡性循環。</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="qa-item">
+            <summary><span class="qa-badge qb-rogers">Rogers</span><span>申論 4｜孩子常沉迷打電動，請依據 Rogers 的正向關懷與被愛的條件理論，分析錯誤教養與理想溝通的差異並寫出具體示範。</span></summary>
+            <div class="qa-body">
+              <div class="qa-skeleton"><strong>答題骨架：</strong>無條件 vs. 有條件正向關懷 → 被愛的條件阻礙自我實現 → 課堂核心原則（行為與人分開評論）→ 具體示範對話。</div>
+              <div class="qa-answer">
+                <p>Rogers 指出每個人都需要重要他人的正向關懷（Positive Regard）。若父母採行「有條件的正向關懷」，將愛與接納綁定在孩子表現上（如「你不准再玩，不然媽媽不愛你了」、「你讓我很丟臉」），孩子便會內化出<strong>被愛的條件（Conditions of Worth）</strong>，擔心失去愛而不敢真實做自己，最終阻礙自我實現。</p>
+                <p>理想的做法是落實<strong>無條件的正向關懷</strong>，依照課堂教養原則：<strong>「將子女的某項問題行為與子女本身分開評論——否定他的問題行為，而非否定他這個人。」</strong>具體示範溝通如下：<em>「你知道爸爸媽媽非常愛你（確立愛無條件），但我們真的不喜歡你整天一直打電動（明確指出問題行為），因為這會讓你沒時間睡覺跟完成功課（說明理由）。我們愛你，但需要一起討論怎麼調整打電動的時間。」</em></p>
+              </div>
+            </div>
+          </details>
+
+          <details class="qa-item">
+            <summary><span class="qa-badge qb-skinner">Skinner</span><span>申論 5｜為什麼 Skinner 主張在《桃源二村》徹底捨棄懲罰、只用正增強？請引述其批判，並說明行為主義的兩大替代做法。</span></summary>
+            <div class="qa-body">
+              <div class="qa-skeleton"><strong>答題骨架：</strong>《桃源二村》NO Punishment / YES Positive Reinforcement → Skinner (1987) 懲罰名言批判 → Shaping 漸進塑造 ＋ Token Economy 代幣法。</div>
+              <div class="qa-answer">
+                <p>Skinner 在烏托邦小說《桃源二村（Walden Two, 1948）》中設計了不靠懲罰、完全以正增強建立和平與合作社群的制度，核心理由在於懲罰的嚴重侷限。Skinner 曾尖銳批判（Goleman 引述, 1987）：<strong>「懲罰的缺點就是它有立即之效，卻無長期之果。懲罰造成的反應不是急著逃跑，就是表現出一種頑強的冷漠。」</strong>這類後果常見於監獄與學校——懲罰雖能短期壓制行為，卻無法教會正確的替代行為，反而誘發逃避或敵意。</p>
+                <p>因此，行為主義者主張以正增強技術取代懲罰：(1) <strong>連續漸進法／行為塑造（Successive Approximation / Shaping）</strong>：不處罰初學者的不完美，而是從接近目標的微小進步開始給予正增強，再逐步提高標準（如同嬰兒學說話的區辨增強）；(2) <strong>代幣法（Token Economy）</strong>：在機構或班級訂定明確規則，出現合宜行為給予可兌換物品或特權的代幣，透過正向誘因長期穩定地建立秩序與好習慣。</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="qa-item">
+            <summary><span class="qa-badge qb-skinner">Skinner</span><span>申論 6｜小明在學校經常在教室嘔吐，老師便讓他回家休息且免寫作業。請以「功能分析」三步驟拆解此現象，並說明其學習機制與矯治方案。</span></summary>
+            <div class="qa-body">
+              <div class="qa-skeleton"><strong>答題骨架：</strong>異常行為也是學來的 → 功能分析三要素（頻率、情境、增強物）拆解課堂嘔吐案例 → 正/負增強雙重維持 → 切斷連結＋正增強替代行為。</div>
+              <div class="qa-answer">
+                <p>Skinner 主張異常或不良行為並非內在病態，而是透過環境後果學來的。以投影片中「教室嘔吐」案例為例，可透過<strong>功能分析（Functional Analysis）</strong>三步驟精準拆解：</p>
+                <ol>
+                  <li><strong>行為出現的頻率</strong>：例如每天或每週固定在課堂期間發生嘔吐。</li>
+                  <li><strong>行為發生的情境</strong>：發生於「教室內／面臨上課與作業要求時」。</li>
+                  <li><strong>與該行為有關的增強作用（增強物）</strong>：嘔吐後，老師說「你可以回家休息，不用擔心功課」。這使嘔吐同時獲得了「回家休息免寫作業的特權」（正增強）與「逃離課堂作業壓力」（負增強）。</li>
+                </ol>
+                <p>正因為不良行為意外獲得強烈增強，導致其頻率居高不下。行為矯治的做法應在排除生理病因後，<strong>終止嘔吐後的免責特權</strong>（切斷不良行為與增強物的連結），同時教導適當求助行為並在完成課堂任務時立即給予正增強（稱讚或代幣），使健康行為取代問題行為。</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="qa-item">
+            <summary><span class="qa-badge qb-synth">雙派對決</span><span>申論 7｜大學生小華自認「天生很笨」，考前常滑手機逃避念書，偶爾考高分也說是運氣好。請分別用 Rogers 與 Skinner 解釋並提出介入策略。</span></summary>
+            <div class="qa-body">
+              <div class="qa-skeleton"><strong>答題骨架：</strong>Rogers 區塊（負向自我概念＋Self-Consistency＋Perceptual Distortion＋治療三條件）vs. Skinner 區塊（負增強逃避焦慮＋VI 變動時距滑手機＋Self-control 與 Shaping）。</div>
+              <div class="qa-answer">
+                <p><strong>一、Carl Rogers（人本與個人中心取向）</strong><br>
+                <strong>解釋：</strong>小華抱持「我很笨」的負向真實我（可能源自早年被愛的條件）。依<strong>自我一致性</strong>原則，他透過「考前不念書」來維持自我概念；當偶爾考高分時，正向結果與「我很笨」產生<strong>不協調</strong>與焦慮，遂啟動<strong>知覺扭曲</strong>將高分歸因於「運氣好」。<br>
+                <strong>介入：</strong>在具備<strong>真誠、準確同理與無條件正向關懷</strong>的關係中，運用<strong>反射</strong>協助他覺察對失敗的恐懼，解除「成績決定個人價值」的條件，讓真實我逐步貼近實際能力。</p>
+                <p><strong>二、B.F. Skinner（行為主義與操作制約取向）</strong><br>
+                <strong>解釋：</strong>行為主義不談「覺得自己笨」這類前科學標籤，而聚焦「滑手機」行為：第一，念書引發焦慮（嫌惡刺激），滑手機使焦慮下降，構成<strong>負增強</strong>維持逃避；第二，社群媒體以<strong>變動時距（VI）</strong>隨機推播有趣內容，行為反應極不易消弱；反之念書當下缺乏正增強。<br>
+                <strong>介入：</strong>教導<strong>行為的自我控制（Self-control）</strong>改變環境（如把手機放離書桌），並用<strong>連續漸進法（Shaping）</strong>設定低門檻目標（先讀 15 分鐘即給予明確自我正增強獎勵），逐步拉長專注時間。</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="qa-item">
+            <summary><span class="qa-badge qb-skinner">Skinner</span><span>申論 8｜請評析 Skinner 激進行為主義（只研究可觀察行為）的貢獻與主要批評，並說明當代為何轉向認知行為取向。</span></summary>
+            <div class="qa-body">
+              <div class="qa-skeleton"><strong>答題骨架：</strong>貢獻（客觀可測＋高實務療效）→ 兩大批評（過度操控＋動物實驗類推限制）→ 納入認知歷程形成 Cognitive-Behavioral 主流。</div>
+              <div class="qa-answer">
+                <p>Skinner 激進行為主義為性格心理學奠定了實證科學基礎，其評價與歷史演變如下：</p>
+                <ol>
+                  <li><strong>理論貢獻</strong>：拒絕將不可測量的潛意識或抽象感受作為研究核心（區分 "Aaron is smiling" 而非 "Aaron is happy"），讓心理學具備高度客觀的預測與控制力；在臨床與教育實務上極為有效（Effective），如功能分析、行為塑造與代幣法皆具顯著成效。</li>
+                  <li><strong>主要批評</strong>：第一，被批評<strong>過度操控（overly manipulative）</strong>，強調由環境設計者掌控增強物決定他人行為，引發倫理與自由意志爭議；第二，核心原則多源自老鼠與鴿子的實驗室研究，學界質疑這些結果是否能充分<strong>類推（generalizable）</strong>至複雜的人類社會互動。</li>
+                  <li><strong>當代演變（Cognitive-Behavioral）</strong>：由於人類會對環境事件進行認知詮釋、期望與歸因，單純忽略內在思考難以解釋全部行為；因此當代心理學將 Skinner 嚴謹的行為改變技術與認知觀點結合，形成今日最主流的<strong>認知行為取向（Cognitive-Behavioral）</strong>。</li>
+                </ol>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <footer class="doc-footer">
+        <span>性格心理學期末複習講義｜涵蓋 Erikson、Rogers、Skinner 全投影片重點與 16 題實戰題庫</span>
+        <span>建議列印尺寸：A4（已內建分頁與自動展開擬答）</span>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const body = document.body;
+      const maskBtn = document.getElementById("btn-toggle-mask");
+      const qaBtn = document.getElementById("btn-toggle-all-qa");
+      const printBtn = document.getElementById("btn-print");
+      const allDetails = Array.from(document.querySelectorAll(".qa-item"));
+      const clozeItems = Array.from(document.querySelectorAll(".cloze"));
+
+      // 1. Cloze Recitation Mask Toggle
+      if (maskBtn) {
+        maskBtn.addEventListener("click", function () {
+          const active = body.classList.toggle("mask-active");
+          maskBtn.setAttribute("aria-pressed", String(active));
+          maskBtn.textContent = active ? "關閉背誦遮罩" : "開啟背誦遮罩";
+          if (!active) {
+            clozeItems.forEach(function (el) {
+              el.classList.remove("revealed");
+              el.setAttribute("aria-pressed", "false");
+            });
+          }
+        });
+      }
+
+      // Reveal individual cloze item on click or Enter/Space
+      function toggleCloze(el) {
+        if (!body.classList.contains("mask-active")) return;
+        const isRev = el.classList.toggle("revealed");
+        el.setAttribute("aria-pressed", String(isRev));
+      }
+
+      clozeItems.forEach(function (el) {
+        el.addEventListener("click", function () {
+          toggleCloze(el);
+        });
+        el.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            if (body.classList.contains("mask-active")) {
+              e.preventDefault();
+              toggleCloze(el);
+            }
+          }
+        });
+      });
+
+      // 2. Expand / Collapse All Q&A Accordions (keeps aria-expanded in sync)
+      function syncQaButtonState() {
+        if (!qaBtn || allDetails.length === 0) return;
+        const allOpen = allDetails.every(function (d) { return d.open; });
+        qaBtn.setAttribute("aria-expanded", String(allOpen));
+        qaBtn.textContent = allOpen ? "收合全部擬答" : "展開全部擬答";
+      }
+
+      if (qaBtn) {
+        qaBtn.addEventListener("click", function () {
+          const expand = qaBtn.getAttribute("aria-expanded") !== "true";
+          allDetails.forEach(function (d) { d.open = expand; });
+          syncQaButtonState();
+        });
+      }
+
+      allDetails.forEach(function (d) {
+        d.addEventListener("toggle", syncQaButtonState);
+      });
+
+      // 3. Print / Export PDF for GoodNotes: auto-expand all Q&A before printing
+      let prePrintStates = null;
+      function prepareForPrint() {
+        prePrintStates = allDetails.map(function (d) { return d.open; });
+        allDetails.forEach(function (d) { d.open = true; });
+      }
+      function restoreAfterPrint() {
+        if (prePrintStates) {
+          allDetails.forEach(function (d, idx) { d.open = prePrintStates[idx]; });
+          prePrintStates = null;
+          syncQaButtonState();
+        }
+      }
+
+      window.addEventListener("beforeprint", prepareForPrint);
+      window.addEventListener("afterprint", restoreAfterPrint);
+
+      if (printBtn) {
+        printBtn.addEventListener("click", function () {
+          prepareForPrint();
+          window.print();
+          // Fallback restore in case afterprint doesn't fire in some environments
+          setTimeout(restoreAfterPrint, 800);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
